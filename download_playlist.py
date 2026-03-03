@@ -18,8 +18,8 @@ def download_playlist(url: str):
     print("This will download all videos in the playlist in the best available quality.\n")
     
     ydl_opts = {
-        # Combine best video and best audio (preferring mp4 formats)
-        'format': 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best',
+        # Combine best video (up to 1080p) and best audio (preferring mp4 formats)
+        'format': 'bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best[height<=1080]',
         
         # Directory structure: "PlaylistName/Index - Title.mp4"
         'outtmpl': '%(playlist_title)s/%(playlist_index)s - %(title)s.%(ext)s',
